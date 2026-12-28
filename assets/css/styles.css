@@ -297,6 +297,7 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 /* ---------- Quote form ---------- */
 .quote { display: grid; gap: 32px; }
 .quote > div:first-child p { margin-top: 18px; font-size: 1.15rem; }
+.quote .card { background: #eaf2fd; }
 .quote .form-grid { margin-top: 0; }
 @media (min-width: 900px) { .quote { grid-template-columns: .75fr 1.25fr; gap: 72px; align-items: start; } }
 
@@ -350,15 +351,15 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .prose li { margin-bottom: .35em; }
 
 /* ---------- Footer ---------- */
-.site-footer { padding-block: 64px 116px; background: var(--blue); color: #d5def5; }
-.site-footer a { color: #fff; text-decoration: none; }
+.site-footer { padding-block: 64px 116px; background: var(--pale); color: var(--ink); }
+.site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-grid { display: grid; gap: 40px; }
 .footer-grid img { width: 190px; }
 .footer-grid img + p { max-width: 17em; margin-top: 20px; }
-.footer-grid h2 { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #5a6eb0; color: #fff; font-size: 1.1rem; letter-spacing: 0; }
+.footer-grid h2 { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #a9c0e4; color: var(--blue-dark); font-size: 1.1rem; letter-spacing: 0; }
 .footer-grid ul { display: grid; gap: 10px; list-style: none; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #5a6eb0; font-size: .95rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #a9c0e4; font-size: .95rem; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr minmax(260px, 340px); gap: 48px; } }

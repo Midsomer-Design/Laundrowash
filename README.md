@@ -73,7 +73,7 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 ## Design notes
 
 - **Real business first.** The logo is traced from the shop's own logo, the blue comes from it, and the photos are Laundrowash's own van and machines.
-- **Every section has its own background** (photo, white, navy, pale blue, yellow) so it's obvious where one ends and the next begins. Never put two navy sections together, including the footer.
+- **Every section has its own background** (photo, white, navy, pale blue, yellow) so it's obvious where one ends and the next begins. The footer is pale blue, so don't end a page on a pale blue section.
 - **Commercial first.** Commercial contracts are the main goal, so Commercial leads the menu, the home page boxes and the quote form.
 - **Open sign** (home and contact) shows a green light when open and amber when closed, using Wollongong time.
 - **Reviews** move along every 6 seconds, wait while someone points at them, and can be swiped (`main.js`).
