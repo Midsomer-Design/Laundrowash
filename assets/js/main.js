@@ -122,7 +122,7 @@
     var track = box.querySelector('.carousel__track');
     var count = track.children.length;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var busy = false, visible = false;
+    var busy = false, visible = false, dots = [];
 
     // A copy before and after, so there is always a review either side
     // and it carries on from the last one to the first.
@@ -147,6 +147,9 @@
     function mark() {
       var c = current();
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === c); });
+      dots.forEach(function (d, i) {
+        if (i === c % count) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
     }
     function jump(i) { track.scrollTo({ left: target(i), behavior: 'instant' }); }
     function next() {
@@ -154,6 +157,21 @@
       if (i >= count * 2) { i -= count; jump(i); }
       track.scrollTo({ left: target(i + 1), behavior: 'smooth' });
     }
+
+    // Dots under the cards (phones only, see the stylesheet).
+    var nav = document.createElement('div');
+    nav.className = 'carousel__dots';
+    originals.forEach(function (li, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Show review ' + (i + 1) + ' of ' + count);
+      d.addEventListener('click', function () {
+        track.scrollTo({ left: target(count + i), behavior: still ? 'instant' : 'smooth' });
+      });
+      nav.appendChild(d);
+      dots.push(d);
+    });
+    box.appendChild(nav);
 
     track.addEventListener('scroll', mark, { passive: true });
     track.addEventListener('pointerenter', function () { busy = true; });
