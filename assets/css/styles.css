@@ -358,14 +358,11 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .footer-grid img + p { max-width: 17em; margin-top: 20px; }
 .footer-grid h2 { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #5a6eb0; color: #fff; font-size: 1.1rem; letter-spacing: 0; }
 .footer-grid ul { display: grid; gap: 10px; list-style: none; }
-.footer-hours { display: grid; gap: 10px; }
-.footer-hours div { display: flex; justify-content: space-between; gap: 16px; white-space: nowrap; }
-.footer-hours dd { margin: 0; color: #fff; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #5a6eb0; font-size: .95rem; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
-@media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
-@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 96px; } .site-footer { padding-bottom: 36px; } }
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr minmax(260px, 340px); gap: 48px; } }
+@media (min-width: 1000px) { .site-footer { padding-bottom: 36px; } }
 
 /* ---------- Call / book bar on phones ---------- */
 .action-bar { position: fixed; inset: auto 0 0; z-index: 98; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
