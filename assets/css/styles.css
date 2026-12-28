@@ -219,10 +219,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .intro--center { max-width: none; margin: 0 auto clamp(40px, 4vw, 56px); text-align: center; }
 .intro--center p { max-width: none; text-wrap: balance; }
 .trades { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; }
-.trades li { padding: 22px 18px; border-radius: 14px; background: var(--pale); color: var(--ink); }
-.trades img { width: 64px; margin-bottom: 18px; }
+.trades li { padding: 22px 14px; border-radius: 14px; background: var(--pale); color: var(--ink); text-align: center; }
+.trades img { width: 64px; margin: 0 auto 18px; }
 .trades h3 { font-size: 1.1rem; line-height: 1.25; }
-.trades .trades__you { background: var(--lemon); }
+.trades .trades__you { display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--lemon); }
 .trades__you p { margin: 8px 0 12px; }
 .trades__you a { font-weight: 600; }
 @media (min-width: 900px) {
