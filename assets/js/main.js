@@ -188,6 +188,27 @@
     }, 6000);
   });
 
+  /* ------------------------------------------------------------------
+     Phone buttons at the bottom of the screen: they slide away when
+     scrolling down and come back when scrolling up.
+     ------------------------------------------------------------------ */
+  var bar = document.querySelector('.action-bar');
+  if (bar) {
+    var lastY = window.scrollY;
+    var onScroll = function () {
+      if (!bar.isConnected) { window.removeEventListener('scroll', onScroll); return; }
+      // Ignore the bounce past the top and bottom of the page on iPhones.
+      var end = document.documentElement.scrollHeight - window.innerHeight;
+      var y = Math.max(0, Math.min(window.scrollY, end));
+      if (y < 40) bar.classList.remove('is-hidden');
+      else if (Math.abs(y - lastY) < 8) return;
+      else bar.classList.toggle('is-hidden', y > lastY);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    bar.addEventListener('focusin', function () { bar.classList.remove('is-hidden'); });
+  }
+
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();

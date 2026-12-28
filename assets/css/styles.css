@@ -408,6 +408,9 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 /* ---------- Call / book bar on phones ---------- */
 .action-bar { position: fixed; inset: auto 0 0; z-index: 98; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
 .action-bar .btn { min-height: 48px; padding-inline: 12px; }
+.action-bar { transition: transform .25s ease; }
+.action-bar.is-hidden { transform: translateY(105%); }
+@media (prefers-reduced-motion: reduce) { .action-bar { transition: none; } }
 @media (min-width: 768px) { .action-bar { display: none; } .site-footer { padding-bottom: 20px; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
