@@ -153,7 +153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .two-col { display: grid; gap: 36px; }
 .stack > * + * { margin-top: 18px; }
 .stack .btn-row { margin-top: 28px; }
-@media (max-width: 899px) { #visit :is(h2, p, caption) { text-align: center; } #visit .btn-row { justify-content: center; } }
+@media (max-width: 899px) { #visit :is(h2, p, caption) { text-align: center; } }
 @media (min-width: 900px) {
   .two-col { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .two-col--top { align-items: start; }
