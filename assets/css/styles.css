@@ -321,6 +321,10 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 }
 .strip { display: grid; gap: 24px; justify-items: start; }
 .strip p { margin: 10px 0 0; font-size: 1.2rem; }
+@media (max-width: 899px) {
+  .strip { justify-items: center; text-align: center; }
+  .strip p { text-wrap: balance; }
+}
 @media (min-width: 900px) { .strip { grid-template-columns: 1fr auto; align-items: center; } }
 
 /* ---------- Quote form ---------- */
@@ -388,7 +392,7 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .prose li { margin-bottom: .35em; }
 
 /* ---------- Footer ---------- */
-.site-footer { padding-block: 64px 116px; background: var(--pale); color: var(--ink); }
+.site-footer { padding-block: 64px calc(32px + env(safe-area-inset-bottom)); background: var(--pale); color: var(--ink); }
 .site-footer--white { background: #fff; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
@@ -408,7 +412,6 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
   .footer-grid img + p { margin-inline: auto; }
   .footer-bottom { flex-direction: column; align-items: center; }
 }
-@media (min-width: 1000px) { .site-footer { padding-bottom: 36px; } }
 
 /* Computers: a short footer, with the contact details on two lines */
 @media (min-width: 900px) {
@@ -428,7 +431,7 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .action-bar { transition: transform .25s ease; }
 .action-bar.is-hidden { transform: translateY(105%); }
 @media (prefers-reduced-motion: reduce) { .action-bar { transition: none; } }
-@media (min-width: 768px) { .action-bar { display: none; } .site-footer { padding-bottom: 20px; } }
+@media (min-width: 768px) { .action-bar { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .site-header, .action-bar, .mobile-menu, .map { display: none !important; } }
