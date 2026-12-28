@@ -328,7 +328,10 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .quote > div:first-child p { margin-top: 18px; font-size: 1.15rem; }
 .quote .card { background: #eaf2fd; }
 .quote .form-grid { margin-top: 0; }
-@media (min-width: 900px) { .quote { grid-template-columns: .75fr 1.25fr; gap: 72px; align-items: start; } }
+.quote > div:first-child { text-align: center; }
+.quote > div:first-child p { text-wrap: balance; }
+.quote .card { width: 100%; max-width: 840px; margin-inline: auto; }
+@media (min-width: 900px) { .quote { gap: 48px; } }
 
 /* ---------- About ---------- */
 .local { display: grid; gap: 36px; }
