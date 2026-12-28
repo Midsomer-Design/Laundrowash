@@ -409,15 +409,30 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #a9c0e4; font-size: .95rem; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
-/* Phones and tablets: everything centred */
-@media (max-width: 899px) {
-  .footer-grid { justify-items: center; text-align: center; }
-  .footer-grid img { margin-inline: auto; }
-  .footer-bottom { flex-direction: column; align-items: center; }
+/* Phones: logo in the middle, phone and email on the left, address on the right */
+@media (max-width: 767px) {
+  .site-footer { padding-block: 28px calc(18px + env(safe-area-inset-bottom)); }
+  .footer-grid { gap: 18px; }
+  .footer-grid img { width: 150px; margin-inline: auto; }
+  .footer-grid ul { grid-template-columns: auto auto; justify-content: space-between; gap: 0 8px; font-size: .9rem; line-height: 32px; white-space: nowrap; }
+  .footer-grid li a { display: block; }
+  .footer-grid li b + a { display: inline-block; }
+  .footer-grid li:nth-child(1) { grid-area: 1 / 1; }
+  .footer-grid li:nth-child(2) { grid-area: 2 / 1; }
+  .footer-grid li:last-child { grid-area: 1 / 2 / span 2; text-align: right; }
+  .footer-bottom { margin-top: 14px; padding-top: 8px; font-size: .875rem; }
+  .footer-bottom a { display: inline-block; padding-block: 6px; }
+  .footer-bottom p:first-child { padding-block: 6px; }
+}
+@media (max-width: 379px) { .footer-grid b { display: none; } }
+@media (max-width: 357px) {
+  .footer-grid ul { grid-template-columns: 1fr; justify-items: center; }
+  .footer-grid li:last-child { grid-area: 3 / 1; text-align: center; }
+  .footer-grid br { display: none; }
 }
 
-/* Computers: a short footer, with the contact details on two lines */
-@media (min-width: 900px) {
+/* Tablets and computers: a short footer, with the contact details on two lines */
+@media (min-width: 768px) {
   .site-footer { padding-block: 32px 20px; }
   .footer-grid { grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
   .footer-grid img { width: 160px; }
