@@ -159,7 +159,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* ---------- Commercial, industrial, residential ---------- */
-.bento { display: grid; gap: 14px; margin-top: 32px; }
+.bento { display: grid; gap: 14px; margin-top: clamp(40px, 4vw, 56px); }
 .bento article { display: grid; overflow: hidden; border-radius: 14px; }
 .bento article > div { padding: 30px 26px; }
 .bento h3 { margin-bottom: 10px; font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
