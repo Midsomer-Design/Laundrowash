@@ -49,6 +49,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .container { width: 100%; max-width: calc(1160px + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--space); }
 .section--pale { background: var(--pale); color: var(--ink); }
+/* Soft blue, with the paler tiles made a step darker so they stand out on it */
+.section--mist { --pale: #bdd4f5; background: #eaf2fd; color: var(--ink); }
 .section--navy { background: var(--blue); color: #dbe4f8; }
 .section--navy :is(h2, h3) { color: #fff; }
 .section--navy h2 { margin-bottom: 40px; }
@@ -162,8 +164,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bento__main h3 { color: #fff; font-size: clamp(2.1rem, 4vw, 3.2rem); }
 .bento__main p { font-size: 1.15rem; }
 .bento__main img { width: calc(100% - 52px); margin: 0 26px 26px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; }
-.bento__industrial { background: #ffd65c; }
-.bento__home { background: #fff; }
+.bento__industrial { background: #ffd65c; color: var(--ink); }
+.bento__home { background: var(--pale); color: var(--ink); }
 .bento :is(.bento__industrial, .bento__home) { grid-template-columns: 1fr clamp(92px, 26%, 170px); align-items: center; padding-right: 22px; }
 .bento a:not(.btn) { font-weight: 600; }
 @media (min-width: 900px) {
