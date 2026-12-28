@@ -214,8 +214,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Commercial page ---------- */
 .intro { max-width: 40em; margin-bottom: 40px; }
 .intro p { margin-top: 14px; font-size: 1.2rem; }
-.intro--center { margin: 0 auto clamp(40px, 4vw, 56px); text-align: center; }
-.intro--center p { text-wrap: balance; }
+.intro--center { max-width: none; margin: 0 auto clamp(40px, 4vw, 56px); text-align: center; }
+.intro--center p { max-width: none; text-wrap: balance; }
 .trades { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; }
 .trades li { padding: 22px 18px; border-radius: 14px; background: var(--pale); color: var(--ink); }
 .trades img { width: 64px; margin-bottom: 18px; }
