@@ -336,6 +336,11 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 /* ---------- About ---------- */
 .local { display: grid; gap: 36px; }
 .local > div > p { margin-top: 18px; font-size: 1.2rem; }
+@media (max-width: 899px) {
+  .local > div { text-align: center; }
+  .local > div > p { text-wrap: balance; }
+  .local .btn-row { justify-content: center; }
+}
 .local__list { padding-block: 8px; list-style: none; }
 .local__list li { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding: 28px 0; }
 .local__list li + li { border-top: 1px solid var(--line); }
