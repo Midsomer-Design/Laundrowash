@@ -113,6 +113,70 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+     Reviews: moves to the next one every 6 seconds. Stops while someone
+     is pointing at it or using it, when paused, when off screen, and for
+     people who ask their device for less motion.
+     ------------------------------------------------------------------ */
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('.carousel__track');
+    var pause = box.querySelector('[data-pause]');
+    var count = track.children.length;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = still, busy = false, visible = false;
+
+    // A copy before and after, so there is always a review either side
+    // and it carries on from the last one to the first.
+    var originals = Array.from(track.children);
+    function copy(li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      return c;
+    }
+    originals.forEach(function (li) { track.insertBefore(copy(li), originals[0]); });
+    originals.forEach(function (li) { track.appendChild(copy(li)); });
+    var slides = Array.from(track.children);
+
+    function target(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
+    function current() {
+      var best = 0;
+      slides.forEach(function (s, i) {
+        if (Math.abs(target(i) - track.scrollLeft) < Math.abs(target(best) - track.scrollLeft)) best = i;
+      });
+      return best;
+    }
+    function mark() {
+      var c = current();
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === c); });
+    }
+    function jump(i) { track.scrollTo({ left: target(i), behavior: 'instant' }); }
+    function step(by) {
+      var i = current();
+      if (i >= count * 2) { i -= count; jump(i); }
+      if (i < count) { i += count; jump(i); }
+      track.scrollTo({ left: target(i + by), behavior: still ? 'instant' : 'smooth' });
+    }
+    function label() { pause.textContent = paused ? 'Play' : 'Pause'; }
+
+    track.addEventListener('scroll', mark, { passive: true });
+    box.querySelector('[data-prev]').addEventListener('click', function () { step(-1); });
+    box.querySelector('[data-next]').addEventListener('click', function () { step(1); });
+    pause.addEventListener('click', function () { paused = !paused; label(); });
+    track.addEventListener('pointerenter', function () { busy = true; });
+    track.addEventListener('pointerleave', function () { busy = false; });
+    track.addEventListener('focus', function () { busy = track.matches(':focus-visible'); });
+    track.addEventListener('blur', function () { busy = false; });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(box);
+
+    label();
+    jump(count);
+    mark();
+    var timer = setInterval(function () {
+      if (!box.isConnected) { clearInterval(timer); return; }
+      if (!paused && !busy && visible && !document.hidden) step(1);
+    }, 6000);
+  });
+
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();

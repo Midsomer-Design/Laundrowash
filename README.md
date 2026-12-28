@@ -61,8 +61,8 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 ## To confirm with Keith before launch
 
 - [ ] **Opening hours.** Taken from the footer of the current website: Mon & Wed–Fri 8–5, Tue 8–12, Sat 8–12, Sundays and public holidays closed. Directory listings say Saturday closes at 2pm, so please confirm.
-- [ ] **Prices.** Ironing baskets from $30; hand ironing from $3.50/item (min. 10); doonas $15 / $20 / $25 / $30 plus $5 for an underlay. Also any prices to add for wash & fold and dry cleaning.
-- [ ] **Pickup & delivery.** The site says it's free for business/industrial customers, with home pickup by arrangement (conditions apply). Which suburbs are covered?
+- [ ] **Prices.** Ironing baskets from $30; hand ironing from $3.50/item (min. 10; the old site listed this price as including pickup and delivery, so check it for drop-off); doonas $15 / $20 / $25 / $30 plus $5 for an underlay. Also any prices to add for wash & fold and dry cleaning.
+- [ ] **Pickup & delivery.** The site says it's for commercial and industrial customers only; residential is drop-off only. Conditions apply. Which suburbs are covered?
 - [ ] **"25+ years" / "family-owned".** Carried over from the old site's wording.
 - [ ] **KeiraPC mention** on the About page. Keep or remove?
 - [ ] **Reviews.** The four testimonials from the current site are used, lightly tidied. Add a link to the Google Business Profile if wanted.
@@ -75,10 +75,12 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 
 - **Real business first.** The logo is traced from the shop's own logo, the blue comes from it, and the photos are Laundrowash's own van and machines.
 - **Every section has its own background** (photo, white, navy, pale blue, yellow) so it's obvious where one ends and the next begins. Never put two navy sections together, including the footer.
+- **Commercial first.** Commercial contracts are the main goal, so Commercial leads the menu, the home page boxes and the quote form.
+- **Reviews** move along every 6 seconds and can be paused (`main.js`).
 - **Service pictures** are drawn for this site in the van's colours (`assets/img/services/`).
 - **Plain wording.** Short sentences, no label lines above headings, no slogans. If a line doesn't tell a customer something useful, leave it out.
 - **One typeface** (Figtree) and **one main colour** (`#0a237a`), with pale blue and yellow in support.
 - **Prices sit next to services**, and only where there is a real price.
-- On phones, Call and Book a pickup stay at the bottom of the screen.
+- On phones, Call us and Get a quote stay at the bottom of the screen.
 
 Reference sites reviewed: Celsious (New York), Mulberrys (US), Rinse (US), BLANC (London), The Laundry Lady (Australia) and City Central Laundry (Wollongong).
