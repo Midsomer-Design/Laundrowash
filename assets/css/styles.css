@@ -53,7 +53,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .section--navy :is(h2, h3) { color: #fff; }
 .section--navy h2 { margin-bottom: 40px; }
 .section--lemon { background: var(--lemon); color: var(--ink); }
-.section--first { padding-top: 0; }
 .lead { font-size: clamp(1.125rem, 1.7vw, 1.3rem); line-height: 1.5; }
 .skip-link { position: absolute; left: 12px; top: -80px; z-index: 200; padding: 10px 16px; background: var(--blue); color: #fff; }
 .skip-link:focus { top: 12px; }
@@ -163,10 +162,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .bento__main img { width: calc(100% - 80px); margin: 0 40px 40px; }
 }
 
-.ways { display: grid; gap: 40px; }
-.ways h3 { margin-bottom: 12px; font-size: 1.7rem; }
-.ways p { max-width: 30em; margin-bottom: 24px; font-size: 1.125rem; }
-@media (min-width: 768px) { .ways { grid-template-columns: 1fr 1fr; gap: 0; } .ways > div + div { padding-left: 64px; border-left: 1px solid #5a6eb0; } .ways > div:first-child { padding-right: 64px; } }
 
 /* ---------- Service tiles ---------- */
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
@@ -248,24 +243,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hours { width: 100%; border-collapse: collapse; }
 .hours caption { padding-bottom: 10px; text-align: left; color: var(--ink); font-size: 1.2rem; font-weight: 700; }
 .hours th, .hours td { padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: left; }
-.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hours .is-today th, .hours .is-today td { color: var(--ink); font-weight: 700; }
 .small { font-size: .95rem; }
 
+/* ---------- White boxes ---------- */
+.card { padding: clamp(24px, 4vw, 40px); border-radius: 14px; background: #fff; }
+.card--line { border: 2px solid var(--pale); }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; gap: 20px; }
+.contact h2 { margin-bottom: 14px; font-size: 1.7rem; }
+.contact p { margin: 0 0 6px; }
+.contact address { margin-bottom: 22px; color: var(--ink); font-size: 1.2rem; font-style: normal; }
+.contact .contact__phone { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; }
+.contact__phone a { text-decoration: none; white-space: nowrap; }
+.contact .hours tr:last-child > * { border-bottom: 0; }
+@media (min-width: 900px) {
+  .contact { grid-template-columns: 1fr 1.15fr; }
+  .contact__hours { grid-column: 2; grid-row: 1 / span 2; }
+  .contact__map { grid-column: 1 / -1; }
+}
+.strip { display: grid; gap: 24px; justify-items: start; }
+.strip p { margin: 10px 0 0; font-size: 1.2rem; }
+@media (min-width: 900px) { .strip { grid-template-columns: 1fr auto; align-items: center; } }
+
+/* ---------- Quote form ---------- */
+.quote { display: grid; gap: 32px; }
+.quote > div:first-child p { margin-top: 18px; font-size: 1.15rem; }
+.quote .form-grid { margin-top: 0; }
+@media (min-width: 900px) { .quote { grid-template-columns: .75fr 1.25fr; gap: 72px; align-items: start; } }
+
+/* ---------- About ---------- */
+.about p { font-size: 1.15rem; }
+.photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+
 /* ---------- Prices ---------- */
-.price-block + .price-block { margin-top: 48px; }
-.price-block > p { margin: 6px 0 0; }
-.price-block h2 { font-size: 1.9rem; }
+.prices { display: grid; gap: 20px; }
+.prices h3 { font-size: 1.5rem; }
+.prices .card > p { margin: 12px 0 0; }
+@media (min-width: 900px) { .prices { grid-template-columns: 1fr 1fr; } .prices .card:first-child { grid-row: span 2; } }
 .price-table { width: 100%; margin-top: 16px; border-collapse: collapse; border-top: 1px solid var(--line); }
 .price-table th, .price-table td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: baseline; }
 .price-table th { padding-right: 20px; color: var(--ink); }
 .price-table td { text-align: right; white-space: nowrap; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.price-layout { display: grid; gap: 48px; }
-.aside { padding: 28px; border-radius: var(--radius); background: var(--pale); }
-.aside h2 { margin-bottom: 10px; font-size: 1.35rem; }
-.aside .btn { width: 100%; }
-.aside .btn-row { margin-top: 20px; }
-@media (min-width: 960px) { .price-layout { grid-template-columns: 1fr 340px; gap: 88px; align-items: start; } .aside { position: sticky; top: calc(var(--header-h) + 24px); } }
 
 /* ---------- Form ---------- */
 .form-grid { display: grid; gap: 20px; margin-top: 28px; }
@@ -285,9 +306,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form-status--ok { background: #e7f5ed; color: var(--ok); }
 .form-status--err { background: #fdecea; color: var(--error); }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.contact-lines { font-style: normal; font-size: 1.2rem; line-height: 1.75; }
 @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
-@media (min-width: 900px) { .two-col--form { grid-template-columns: 1.25fr .75fr; gap: 88px; } }
 
 /* ---------- Legal pages ---------- */
 .prose { max-width: 42em; }
@@ -320,3 +339,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .site-header, .action-bar, .mobile-menu, .map { display: none !important; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

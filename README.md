@@ -9,12 +9,11 @@ It's a fast, mobile-first static site: plain HTML, CSS and a small amount of Jav
 | URL | Page |
 |-----|------|
 | `/` | Home |
-| `/domestic/` | Household laundry (wash & fold, ironing, doonas, mending, dry cleaning) |
-| `/commercial/` | Business laundry (salons, clinics, cafés, hospitality, schools, mechanics) |
+| `/domestic/` | Residential laundry and prices (drop-off only) |
+| `/commercial/` | Commercial laundry, plus the quote form for commercial and industrial |
 | `/industrial/` | Industrial workwear (mines, civil, diesel workshops) |
-| `/pricing/` | Price guide *(new)* |
 | `/about-us/` | About Laundrowash and Keith |
-| `/contact/` | Pickup / quote form, hours, map |
+| `/contact/` | Phone, email, address, opening hours, map (no form) |
 | `/privacy-policy/`, `/terms-conditions/` | Rewritten in plain English |
 | `/404.html` | Friendly "page not found" |
 
@@ -81,6 +80,6 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 - **Plain wording.** Short sentences, no label lines above headings, no slogans. If a line doesn't tell a customer something useful, leave it out.
 - **One typeface** (Figtree) and **one main colour** (`#0a237a`), with pale blue and yellow in support.
 - **Prices sit next to services**, and only where there is a real price.
-- On phones, Call us and Get a quote stay at the bottom of the screen.
+- On phones, Call us and Business quote stay at the bottom of the screen. The residential and contact pages show Directions instead, because quotes are only for businesses.
 
 Reference sites reviewed: Celsious (New York), Mulberrys (US), Rinse (US), BLANC (London), The Laundry Lady (Australia) and City Central Laundry (Wollongong).

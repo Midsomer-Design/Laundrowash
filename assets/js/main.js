@@ -176,7 +176,7 @@
   });
 
   /* ------------------------------------------------------------------
-     Enquiry / pickup form
+     Business quote form (on the commercial page)
      If the form has a data-endpoint (e.g. a Formspree URL) it posts
      there; otherwise it opens the visitor's email app with the details
      filled in, so it works with no backend at all.
@@ -252,14 +252,14 @@
 
       var to = form.getAttribute('data-mailto') || 'info@laundrowash.com.au';
       var labels = {
-        name: 'Name', phone: 'Phone', email: 'Email',
-        suburb: 'Suburb', service: 'Service', pickup_day: 'Preferred pickup/drop-off day', message: 'Message'
+        name: 'Name', business: 'Business', phone: 'Phone', email: 'Email',
+        suburb: 'Suburb', service: 'Type of laundry', message: 'Message'
       };
       var lines = [];
       data.forEach(function (value, key) {
         if (labels[key] && String(value).trim()) lines.push(labels[key] + ': ' + value);
       });
-      var subject = 'Website enquiry: ' + (data.get('service') || 'Laundry') + ' (' + (data.get('name') || '') + ')';
+      var subject = 'Website quote request: ' + (data.get('service') || 'Laundry') + ' (' + (data.get('business') || data.get('name') || '') + ')';
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       showStatus(true, 'Your email app should now open with your details filled in. Just press send. Or call us on (02) 4272 4433.');
     });

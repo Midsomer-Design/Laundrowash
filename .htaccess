@@ -16,9 +16,10 @@ Options -Indexes
   RewriteRule ^(home-1|home-2|home-3|home2|home-onepage|sample-page|project-full-width)/?$ / [L,R=301]
   RewriteRule ^(services|services-two|services-three|services-four)/?$ / [L,R=301]
   RewriteRule ^team-(one|two|three|four|five)/?$ /about-us/ [L,R=301]
-  RewriteRule ^(shop|shop-grid|shop-2-column-grid|shop-3-column-grid|shop-4-column-grid|cart|checkout|my-account)/?$ /pricing/ [L,R=301]
-  RewriteRule ^(product|product-category|product-tag)/ /pricing/ [L,R=301]
+  RewriteRule ^(shop|shop-grid|shop-2-column-grid|shop-3-column-grid|shop-4-column-grid|cart|checkout|my-account)/?$ /domestic/#prices [L,NE,R=301]
+  RewriteRule ^(product|product-category|product-tag)/ /domestic/#prices [L,NE,R=301]
   RewriteRule ^(blog|tag|category|author)(/.*)?$ / [L,R=301]
+  RewriteRule ^pricing/?$ /domestic/#prices [L,NE,R=301]
   RewriteRule ^about/?$ /about-us/ [L,R=301]
   RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ - [F,L]
 </IfModule>
