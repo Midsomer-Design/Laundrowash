@@ -1,10 +1,11 @@
 # Photos
 
-There are no placeholder boxes on the site. It uses three real photos from the previous Laundrowash website, and looks finished without any more.
+There are no placeholder boxes on the site. It uses real photos of the van and machines from the previous Laundrowash website, and looks finished without any more.
 
 | File | Used on |
 |------|---------|
-| `assets/img/photos/laundrowash-van.webp` | Home, About |
+| `assets/img/photos/van-wide.webp` | Home, About (computers). The sky, grass and road on the left were extended to make room for the heading |
+| `assets/img/photos/van-tall.webp` | Home, About (phones and tablets) |
 | `assets/img/photos/dryers.webp` | Home, Business |
 | `assets/img/photos/washers.webp` | Industrial |
 

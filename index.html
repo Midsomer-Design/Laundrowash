@@ -64,61 +64,83 @@
 </nav>
 
 <main id="main">
-<section class="hero hero--home">
-  <div class="container two-col two-col--hero">
-    <div>
-      <h1>Your local laundry in Unanderra</h1>
-      <p class="lead">We wash, dry, fold and iron for homes and businesses around Wollongong. Drop your laundry in to us on Waples Road, or talk to us about a pickup.</p>
-      <div class="btn-row">
-        <a class="btn" href="/contact/#book">Book a pickup</a>
-        <a class="btn btn--plain" href="tel:+61242724433">Call (02) 4272 4433</a>
-      </div>
-      <p class="hero__open" data-open-status><span class="status__text">Open Monday to Saturday from 8am</span></p>
+<section class="van van--home">
+  <picture>
+    <source media="(min-width: 900px)" srcset="/assets/img/photos/van-wide.webp" width="1560" height="845">
+    <img src="/assets/img/photos/van-tall.webp" alt="The white Laundrowash van parked on a street by the water" width="960" height="1201" fetchpriority="high">
+  </picture>
+  <div class="container">
+    <h1>Your local laundry in Unanderra</h1>
+    <p class="lead">We wash, dry, fold and iron for homes and businesses around Wollongong.</p>
+    <div class="btn-row">
+      <a class="btn" href="/contact/#book">Book a pickup</a>
+      <a class="btn btn--white" href="tel:+61242724433">Call (02) 4272 4433</a>
     </div>
-    <img class="photo" src="/assets/img/photos/laundrowash-van.webp" alt="The white Laundrowash delivery van parked beside a lake" width="960" height="640" fetchpriority="high">
+    <p class="van__open" data-open-status><span class="status__text">Open Monday to Saturday from 8am</span></p>
   </div>
 </section>
 
-<section class="section section--first" aria-labelledby="services-title">
+<section class="section" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head">
       <h2 id="services-title">What we do</h2>
       <a href="/pricing/">See all prices</a>
     </div>
-    <ul class="services">
-      <li><h3>Wash, dry and fold</h3><p>Drop off your washing and collect it clean, dry and neatly folded.</p></li>
-      <li><h3>Ironing</h3><span class="price">From $30 a basket</span><p>Bring a basket or just a few pieces. We actually like ironing.</p></li>
-      <li><h3>Doonas and blankets</h3><span class="price">From $15</span><p>Quilts, underlays and pillows too.</p></li>
-      <li><h3>Tablecloths and linen</h3><p>Our big rotary ironer handles even the largest tablecloths.</p></li>
-      <li><h3>Dry cleaning</h3><p>Leave it with us. We&rsquo;re agents for Moderne Dry Cleaners in Corrimal.</p></li>
-      <li><h3>Mending and alterations</h3><p>Hems, split seams and missing buttons.</p></li>
+    <ul class="tiles">
+      <li>
+        <img src="/assets/img/services/wash.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Wash, dry and fold</h3>
+        <p>Drop off your washing and collect it clean, dry and neatly folded.</p>
+      </li>
+      <li>
+        <img src="/assets/img/services/ironing.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Ironing</h3>
+        <p>Bring a basket or just a few pieces. We actually like ironing.</p><p class="price">From $30 a basket</p>
+      </li>
+      <li>
+        <img src="/assets/img/services/doonas.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Doonas and blankets</h3>
+        <p>Quilts, underlays and pillows too.</p><p class="price">From $15</p>
+      </li>
+      <li>
+        <img src="/assets/img/services/linen.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Tablecloths and linen</h3>
+        <p>Our big rotary ironer handles even the largest tablecloths.</p>
+      </li>
+      <li>
+        <img src="/assets/img/services/drycleaning.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Dry cleaning</h3>
+        <p>Leave it with us. We&rsquo;re agents for Moderne Dry Cleaners in Corrimal.</p>
+      </li>
+      <li>
+        <img src="/assets/img/services/mending.svg" alt="" width="320" height="210" loading="lazy">
+        <h3>Mending and alterations</h3>
+        <p>Hems, split seams and missing buttons.</p>
+      </li>
     </ul>
   </div>
 </section>
 
-<section class="section section--pale" aria-labelledby="pickup-title">
+<section class="section section--navy" id="pickup" aria-labelledby="pickup-title">
   <div class="container">
-    <h2 id="pickup-title" style="margin-bottom:32px">Getting it to us and back</h2>
+    <h2 id="pickup-title">Drop it in, or have it picked up</h2>
     <div class="columns">
-      <div><h3>Drop it in</h3><p>We&rsquo;re at 31 Waples Road, Unanderra, open Monday to Saturday from 8am.</p></div>
-      <div><h3>Have it picked up</h3><p>Pickup and delivery is free for business and industrial customers. For homes, call us and we&rsquo;ll see what we can arrange in your suburb.</p></div>
+      <div><h3>At the shop</h3><p>We&rsquo;re at 31 Waples Road, Unanderra, open Monday to Saturday from 8am.</p></div>
+      <div><h3>Pickup and delivery</h3><p>Free for business and industrial customers. For homes, call us and we&rsquo;ll see what we can arrange in your suburb.</p></div>
       <div><h3>Need it today?</h3><p>We can often do same-day. Bring it in early and tell us when you need it back.</p></div>
     </div>
+    <div class="btn-row"><a class="btn btn--white" href="/contact/#book">Book a pickup</a></div>
   </div>
 </section>
-
-<section class="section" aria-labelledby="business-title">
-  <div class="container two-col">
-    <img class="photo photo--wide" src="/assets/img/photos/dryers.webp" alt="A row of large commercial dryers at Laundrowash" width="600" height="330" loading="lazy">
-    <div class="stack">
-      <h2 id="business-title">We look after local businesses too</h2>
-      <p>Hairdressers, massage therapists, dentists, caf&eacute;s, schools and mechanics all send us their towels, linen and uniforms. We also wash heavy workwear for mines, civil contractors and diesel workshops.</p>
-      <p><a href="/commercial/">Business laundry</a><br><a href="/industrial/">Industrial workwear</a></p>
-    </div>
+<section class="split">
+  <img src="/assets/img/photos/dryers.webp" alt="A row of large commercial dryers at Laundrowash" width="600" height="330">
+  <div>
+    <h2>We look after local businesses too</h2>
+    <p>Hairdressers, massage therapists, dentists, caf&eacute;s, schools and mechanics all send us their towels, linen and uniforms. We also wash heavy workwear for mines, civil contractors and diesel workshops.</p>
+    <div class="btn-row"><a class="btn" href="/commercial/">Business laundry</a><a class="btn btn--plain" href="/industrial/">Industrial workwear</a></div>
   </div>
 </section>
-
-<section class="section section--first" aria-labelledby="reviews-title">
+<section class="section section--lemon" aria-labelledby="reviews-title">
   <div class="container">
     <h2 id="reviews-title">What customers say</h2>
     <div class="reviews">
@@ -129,8 +151,7 @@
     </div>
   </div>
 </section>
-
-<section class="section section--pale" id="visit" aria-labelledby="visit-title">
+<section class="section" id="visit" aria-labelledby="visit-title">
   <div class="container two-col two-col--top">
     <div class="stack">
       <h2 id="visit-title">Come and see us</h2>
