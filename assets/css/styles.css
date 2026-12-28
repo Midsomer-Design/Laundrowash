@@ -38,6 +38,7 @@ h1 { font-size: clamp(2.4rem, 5.4vw, 3.9rem); line-height: 1.06; letter-spacing:
 h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
 h3 { font-size: 1.2rem; letter-spacing: -.01em; }
 p { margin: 0 0 1em; text-wrap: pretty; }
+a[href^="tel:"] { white-space: nowrap; }
 p:last-child { margin-bottom: 0; }
 ul, ol, dl { margin: 0; padding: 0; }
 a { color: var(--blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
