@@ -301,7 +301,7 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .contact { display: grid; gap: 20px; }
 .contact h2 { margin-bottom: 14px; font-size: 1.7rem; }
 .contact p { margin: 0 0 6px; }
-.contact address { margin-bottom: 22px; color: var(--ink); font-size: 1.2rem; font-style: normal; }
+.contact address { margin: 0; color: var(--ink); font-size: 1.2rem; font-style: normal; }
 .contact__list div { display: grid; grid-template-columns: 4.5rem 1fr; align-items: baseline; }
 .contact__list div + div { border-top: 1px solid var(--line); }
 .contact__list dt { color: var(--text); }
