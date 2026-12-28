@@ -75,11 +75,12 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 - **Real business first.** The logo is traced from the shop's own logo, the blue comes from it, and the photos are Laundrowash's own van and machines.
 - **Every section has its own background** (photo, white, navy, pale blue, yellow) so it's obvious where one ends and the next begins. Never put two navy sections together, including the footer.
 - **Commercial first.** Commercial contracts are the main goal, so Commercial leads the menu, the home page boxes and the quote form.
+- **Open sign** (home and contact) shows a green light when open and amber when closed, using Wollongong time.
 - **Reviews** move along every 6 seconds, wait while someone points at them, and can be swiped (`main.js`).
 - **Service pictures** are drawn for this site in the van's colours (`assets/img/services/`, `assets/img/trades/`).
 - **Plain wording.** Short sentences, no label lines above headings, no slogans. If a line doesn't tell a customer something useful, leave it out.
 - **One typeface** (Figtree) and **one main colour** (`#0a237a`), with pale blue and yellow in support.
 - **Prices sit next to services**, and only where there is a real price.
-- On phones, Call us and Business quote stay at the bottom of the screen. The residential and contact pages show Directions instead, because quotes are only for businesses.
+- On phones, Call us and Business quote stay at the bottom of the screen. The home, residential and contact pages show Directions instead, because quotes are only for businesses.
 
 Reference sites reviewed: Celsious (New York), Mulberrys (US), Rinse (US), BLANC (London), The Laundry Lady (Australia) and City Central Laundry (Wollongong).

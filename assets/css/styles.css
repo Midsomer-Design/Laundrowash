@@ -103,13 +103,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .van .container { position: absolute; inset: 0; padding-top: clamp(24px, 8vw, 72px); }
 .van h1 { color: var(--blue-dark); }
 .van .lead { max-width: 25em; margin-top: 14px; color: var(--ink); font-weight: 500; }
-.van__open { margin-top: 18px; color: var(--ink); font-weight: 500; }
 @media (max-width: 767px) { .van--home .btn-row { display: none; } } /* the bar at the bottom has the same buttons */
 @media (max-width: 599px) { /* let the text push the photo down on small phones */
   .van .container { position: relative; z-index: 1; padding-block: 32px 0; }
   .van img { margin-top: -46%; -webkit-mask-image: linear-gradient(transparent 12%, #000 46%); mask-image: linear-gradient(transparent 12%, #000 46%); }
   .van { display: flex; flex-direction: column-reverse; }
-  .van__open { margin-top: 10px; }
 }
 @media (min-width: 900px) {
   .van img { height: clamp(560px, 52vw, 900px); object-fit: cover; object-position: 60% 100%; }
@@ -117,6 +115,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .van h1 { max-width: 9.5em; font-size: clamp(3.4rem, 5.6vw, 5.6rem); line-height: 1; }
   .van .lead { max-width: 21em; margin-top: 20px; }
 }
+/* Open / closed sign: green light when open, amber when closed (main.js) */
+.open-sign { display: inline-flex; align-items: center; gap: 14px; margin: 24px 0 0; padding: 12px 22px 12px 18px; border-radius: 99px; background: #fff; color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 700; line-height: 1.25; }
+.open-sign::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--light, #9aa5bd); box-shadow: 0 0 0 5px var(--glow, #e4e8f0); }
+.open-sign[data-state="open"] { --light: #17a34a; --glow: #c9f0d6; }
+.open-sign[data-state="closed"] { --light: #f59e0b; --glow: #fdebc4; }
+.open-sign[data-state="open"]::before { animation: light 2s ease-in-out infinite; }
+@media (max-width: 599px) { .open-sign { gap: 12px; padding: 11px 16px; font-size: 1rem; } }
+@keyframes light { 50% { box-shadow: 0 0 0 9px rgba(23, 163, 74, .12); } }
+.contact .open-sign { margin: 0 0 14px; padding: 12px 20px 12px 18px; border-radius: 12px; background: #f1f5fb; }
+@media (prefers-reduced-motion: reduce) { .open-sign::before { animation: none !important; } }
 .page-top { padding-block: clamp(44px, 6vw, 84px); background: var(--pale); }
 .page-top h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); color: var(--blue-dark); }
 .page-top .lead { max-width: 34em; margin-top: 16px; color: var(--ink); }
@@ -214,7 +222,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .steps li:last-child { padding-bottom: 0; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--blue); font-size: 1.3rem; font-weight: 700; }
 .steps li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: #fff; }
-.steps .steps__extra::before { content: "+"; }
 .steps h3 { margin-bottom: 6px; padding-top: 7px; font-size: 1.45rem; }
 .steps p { margin: 0; font-size: 1.1rem; }
 @media (min-width: 900px) { .start { grid-template-columns: 1fr 1.1fr; gap: 96px; align-items: center; } }
@@ -330,7 +337,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
-@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.2fr .8fr 1.15fr 1.1fr; gap: 56px; } .site-footer { padding-bottom: 36px; } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 96px; } .site-footer { padding-bottom: 36px; } }
 
 /* ---------- Call / book bar on phones ---------- */
 .action-bar { position: fixed; inset: auto 0 0; z-index: 98; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
