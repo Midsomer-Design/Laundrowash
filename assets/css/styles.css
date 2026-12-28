@@ -244,6 +244,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .start { justify-items: center; }
 .start > div { text-align: center; }
 .start > div p { text-wrap: balance; }
+@media (max-width: 699px) { .start > div br { display: none; } }
 @media (min-width: 900px) { .start { gap: 56px; } }
 
 /* ---------- Reviews ---------- */
