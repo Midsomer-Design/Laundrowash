@@ -81,6 +81,6 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 - **Plain wording.** Short sentences, no label lines above headings, no slogans. If a line doesn't tell a customer something useful, leave it out.
 - **One typeface** (Figtree) and **one main colour** (`#0a237a`), with pale blue and yellow in support.
 - **Prices sit next to services**, and only where there is a real price.
-- On phones, Call us and Business quote stay at the bottom of the screen. The home, residential and contact pages show Directions instead, because quotes are only for businesses.
+- On phones, Call us and Directions stay at the bottom of the screen on every page. They slide away on scrolling down and return on scrolling up.
 
 Reference sites reviewed: Celsious (New York), Mulberrys (US), Rinse (US), BLANC (London), The Laundry Lady (Australia) and City Central Laundry (Wollongong).
