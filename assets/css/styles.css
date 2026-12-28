@@ -155,6 +155,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .two-col { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .two-col--top { align-items: start; }
+  .two-col--match { grid-template-columns: 1fr 1.15fr; gap: 80px; } /* same columns as .local */
   .two-col > .map { align-self: stretch; }
 }
 
