@@ -359,6 +359,7 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .footer-grid img + p { max-width: 17em; margin-top: 20px; }
 .footer-grid h2 { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #a9c0e4; color: var(--blue-dark); font-size: 1.1rem; letter-spacing: 0; }
 .footer-grid ul { display: grid; gap: 10px; list-style: none; }
+.footer-grid b { margin-right: 4px; color: var(--blue-dark); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #a9c0e4; font-size: .95rem; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
