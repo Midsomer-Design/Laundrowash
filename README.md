@@ -64,7 +64,7 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 - [ ] **Pickup & delivery.** The site says it's for commercial and industrial customers only; residential is drop-off only. Conditions apply. Which suburbs are covered?
 - [ ] **"25+ years" / "family-owned".** Carried over from the old site's wording.
 - [ ] **KeiraPC mention** on the About page. Keep or remove?
-- [ ] **Reviews.** The badge shows the real Google rating (4.6 from 33 reviews, checked 28 December 2026) and links to the listing; update the numbers now and then. The four quotes and their five stars come from the old website. They are not marked as Google reviews because we could not confirm that.
+- [ ] **Reviews.** The badge's stars are filled to the real Google rating (4.6 from 33 reviews, checked 28 December 2026) and links to the listing; update the numbers now and then. The four quotes and their five stars come from the old website. They are not marked as Google reviews because we could not confirm that.
 - [ ] **Photos.** The van and machines photos are several years old. Are they still accurate?
 - [ ] **Parking.** Left off the site because we could not confirm it.
 - [ ] **Terms & privacy.** Rewritten in plain English; check the 48-hour claims window and 90-day uncollected items period.
