@@ -112,7 +112,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .van__row { display: grid; justify-items: start; gap: 16px; margin-top: 24px; }
 .van__row .open-sign { margin: 0; }
 @media (max-width: 767px) { .van__row .btn { display: none; } } /* the bar at the bottom has the same button */
-/* Home and About use the same min-height, so the photo is framed the same on both. */
 @media (max-width: 359px) { .van .container { min-height: 530px; } }
 @media (min-width: 768px) { .van .container { min-height: calc(49vw + 366px); } }
 @media (min-width: 900px) {
@@ -121,6 +120,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .van h1 { max-width: 13em; font-size: var(--size); line-height: 1; }
   .van .lead { max-width: 38em; margin-top: 18px; }
 }
+
+/* About has less text than Home, so it gets less sky. The heading starts in the same place. */
+.van--short .container { min-height: 0; padding-bottom: calc(49vw + 28px); }
+@media (max-width: 599px) { .van--short .container { padding-bottom: calc(49vw + 64px); } }
+@media (min-width: 900px) { .van--short .container { padding-bottom: calc(23.5vw + 32px); } }
 
 /* Open / closed sign: green light when open, amber when closed (main.js) */
 .open-sign { display: inline-flex; align-items: center; gap: 14px; margin: 24px 0 0; padding: 12px 22px 12px 18px; border-radius: 99px; background: #fff; color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 700; line-height: 1.25; }
