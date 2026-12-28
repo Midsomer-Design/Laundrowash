@@ -114,16 +114,15 @@
   }
 
   /* ------------------------------------------------------------------
-     Reviews: moves to the next one every 6 seconds. Stops while someone
-     is pointing at it or using it, when paused, when off screen, and for
-     people who ask their device for less motion.
+     Reviews: moves to the next one every 6 seconds. Waits while someone
+     is pointing at it or using it, when off screen, and for people who
+     ask their device for less motion. It can also be swiped.
      ------------------------------------------------------------------ */
   document.querySelectorAll('[data-carousel]').forEach(function (box) {
     var track = box.querySelector('.carousel__track');
-    var pause = box.querySelector('[data-pause]');
     var count = track.children.length;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var paused = still, busy = false, visible = false;
+    var busy = false, visible = false;
 
     // A copy before and after, so there is always a review either side
     // and it carries on from the last one to the first.
@@ -150,30 +149,24 @@
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === c); });
     }
     function jump(i) { track.scrollTo({ left: target(i), behavior: 'instant' }); }
-    function step(by) {
+    function next() {
       var i = current();
       if (i >= count * 2) { i -= count; jump(i); }
-      if (i < count) { i += count; jump(i); }
-      track.scrollTo({ left: target(i + by), behavior: still ? 'instant' : 'smooth' });
+      track.scrollTo({ left: target(i + 1), behavior: 'smooth' });
     }
-    function label() { pause.textContent = paused ? 'Play' : 'Pause'; }
 
     track.addEventListener('scroll', mark, { passive: true });
-    box.querySelector('[data-prev]').addEventListener('click', function () { step(-1); });
-    box.querySelector('[data-next]').addEventListener('click', function () { step(1); });
-    pause.addEventListener('click', function () { paused = !paused; label(); });
     track.addEventListener('pointerenter', function () { busy = true; });
     track.addEventListener('pointerleave', function () { busy = false; });
     track.addEventListener('focus', function () { busy = track.matches(':focus-visible'); });
     track.addEventListener('blur', function () { busy = false; });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(box);
 
-    label();
     jump(count);
     mark();
     var timer = setInterval(function () {
       if (!box.isConnected) { clearInterval(timer); return; }
-      if (!paused && !busy && visible && !document.hidden) step(1);
+      if (!still && !busy && visible && !document.hidden) next();
     }, 6000);
   });
 
