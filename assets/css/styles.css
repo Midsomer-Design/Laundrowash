@@ -113,13 +113,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .van__row .open-sign { margin: 0; }
 @media (max-width: 767px) { .van__row .btn { display: none; } } /* the bar at the bottom has the same button */
 /* Home and About use the same min-height, so the photo is framed the same on both. */
-@media (max-width: 359px) { .van .container { min-height: 490px; } }
-@media (min-width: 768px) { .van .container { min-height: calc(49vw + 330px); } }
+@media (max-width: 359px) { .van .container { min-height: 530px; } }
+@media (min-width: 768px) { .van .container { min-height: calc(49vw + 366px); } }
 @media (min-width: 900px) {
   .van { --top: clamp(32px, 3.8vw, 100px); --size: clamp(3.2rem, 5.2vw, 6.5rem); }
   .van .container { min-height: calc(var(--top) + 2 * var(--size) + 23.5vw + 208px); padding-top: var(--top); padding-bottom: 23.5vw; }
-  .van h1 { max-width: 9.5em; font-size: var(--size); line-height: 1; }
-  .van .lead { max-width: 32em; margin-top: 18px; }
+  .van h1 { max-width: 13em; font-size: var(--size); line-height: 1; }
+  .van .lead { max-width: 38em; margin-top: 18px; }
 }
 
 /* Open / closed sign: green light when open, amber when closed (main.js) */
