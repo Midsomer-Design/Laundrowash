@@ -355,7 +355,8 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .prose li { margin-bottom: .35em; }
 
 /* ---------- Footer ---------- */
-.site-footer { padding-block: 64px 116px; border-top: 1px solid #a9c0e4; background: #fff; color: var(--ink); }
+.site-footer { padding-block: 64px 116px; background: var(--pale); color: var(--ink); }
+.site-footer--white { background: #fff; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-grid { display: grid; gap: 40px; }
