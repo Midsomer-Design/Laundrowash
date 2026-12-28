@@ -15,7 +15,7 @@
     3: [8, 17],
     4: [8, 17],
     5: [8, 17],
-    6: [8, 14]
+    6: [8, 12]
   };
   var TIMEZONE = 'Australia/Sydney';
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -48,16 +48,16 @@
     var now = sydneyNow();
     var today = HOURS[now.day];
     if (today && now.time >= today[0] && now.time < today[1]) {
-      return { state: 'open', text: 'Open now · until ' + fmt(today[1]) };
+      return { state: 'open', text: 'Open now until ' + fmt(today[1]) };
     }
     if (today && now.time < today[0]) {
-      return { state: 'closed', text: 'Closed · opens today ' + fmt(today[0]) };
+      return { state: 'closed', text: 'Closed now, opens today at ' + fmt(today[0]) };
     }
     for (var i = 1; i <= 7; i++) {
       var d = (now.day + i) % 7;
       if (HOURS[d]) {
-        var label = i === 1 ? 'tomorrow' : DAY_NAMES[d].slice(0, 3);
-        return { state: 'closed', text: 'Closed · opens ' + label + ' ' + fmt(HOURS[d][0]) };
+        var label = i === 1 ? 'tomorrow' : DAY_NAMES[d];
+        return { state: 'closed', text: 'Closed now, opens ' + label + ' at ' + fmt(HOURS[d][0]) };
       }
     }
     return { state: 'closed', text: 'Closed' };
@@ -79,15 +79,8 @@
   setInterval(renderStatus, 60 * 1000);
 
   /* ------------------------------------------------------------------
-     Header: shadow on scroll + mobile menu
+     Mobile menu
      ------------------------------------------------------------------ */
-  var header = document.querySelector('.site-header');
-  var onScroll = function () {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('mobile-menu');
   function setMenu(open) {
@@ -115,27 +108,9 @@
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', function (mq) {
+    window.matchMedia('(min-width: 1080px)').addEventListener('change', function (mq) {
       if (mq.matches) setMenu(false);
     });
-  }
-
-  /* ------------------------------------------------------------------
-     Reveal on scroll
-     ------------------------------------------------------------------ */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
   /* Footer year */
@@ -157,8 +132,6 @@
       var sel = form.querySelector('select[name="service"]');
       var opt = sel && sel.querySelector('option[data-key="' + preset + '"]');
       if (opt) sel.value = opt.value;
-      var radio = form.querySelector('input[name="customer_type"][data-key="' + preset + '"]');
-      if (radio) radio.checked = true;
     }
 
     var statusEl = form.querySelector('.form-status');
@@ -209,7 +182,7 @@
           .then(function (res) {
             if (!res.ok) throw new Error('Request failed');
             form.reset();
-            showStatus(true, 'Thanks! Your request has been sent. We’ll be in touch shortly (usually the same business day).');
+            showStatus(true, 'Thanks! Your request has been sent. We’ll be in touch soon.');
           })
           .catch(function () {
             showStatus(false, 'Sorry, something went wrong. Please call us on (02) 4272 4433 or email info@laundrowash.com.au.');
@@ -222,7 +195,7 @@
 
       var to = form.getAttribute('data-mailto') || 'info@laundrowash.com.au';
       var labels = {
-        customer_type: 'Customer type', name: 'Name', phone: 'Phone', email: 'Email',
+        name: 'Name', phone: 'Phone', email: 'Email',
         suburb: 'Suburb', service: 'Service', pickup_day: 'Preferred pickup/drop-off day', message: 'Message'
       };
       var lines = [];

@@ -1,68 +1,20 @@
-# Photo shot list
+# Photos
 
-The site has 17 photo placeholders. Each one is a light-blue box with a label describing the photo that should go there. They're all marked in the HTML like this:
+There are no placeholder boxes on the site. It uses three real photos from the previous Laundrowash website, and looks finished without any more.
 
-```html
-<div class="ph ph--square" role="img" aria-label="Photo placeholder: …">…</div>
-```
+| File | Used on |
+|------|---------|
+| `assets/img/photos/laundrowash-van.webp` | Home, About |
+| `assets/img/photos/dryers.webp` | Home, Business |
+| `assets/img/photos/washers.webp` | Industrial |
 
-## How to swap in a real photo
+The two machine photos are old and small (600px wide). To replace any of them, save the new photo as WebP or JPG with the same file name, or update the `src`, `width`, `height` and `alt` in the HTML.
 
-Replace the whole `<div class="ph …">…</div>` with an image, keeping it inside its parent element:
+## New photos worth taking
 
-```html
-<img class="media-img" src="/assets/img/photos/ironing.webp"
-     alt="Team member pressing a business shirt at Laundrowash"
-     width="1200" height="1200" loading="lazy">
-```
+A phone in good daylight is fine. In order of how much they'd help:
 
-- Use `loading="lazy"` for every photo **except** the homepage hero, which should load straight away.
-- Write a short, specific `alt` description for each photo. It helps accessibility and Google Images.
-- Export as **WebP** (or high-quality JPG) at the sizes below, aiming for under ~250 KB each.
-- Real photos of Keith, the team and the shop will outperform stock photography. Locals want to see the actual place.
-
-## Shots needed
-
-### Home (`/`)
-
-| # | Photo | Size |
-|---|-------|------|
-| 1 | **Hero:** a smiling team member handing a neat stack of fresh, folded towels across the Laundrowash counter | 1200×1500 (4:5) |
-| 2 | **Household card:** a parent and child on the couch with a basket of neatly folded laundry | 1600×1000 (16:10) |
-| 3 | **Business card:** crisp white towels on a salon shelf, or a café tablecloth being folded | 1600×1000 (16:10) |
-| 4 | **Industrial card:** hi-vis workwear and overalls hanging clean on a rack | 1600×1000 (16:10) |
-| 5 | **Ironing:** a team member pressing a crisp business shirt, rail of ironed shirts behind | 1200×1200 (1:1) |
-| 6 | **Shopfront:** the Laundrowash shop on Waples Road, Unanderra | 1600×1200 (4:3) |
-
-### Household (`/domestic/`)
-
-| # | Photo | Size |
-|---|-------|------|
-| 7 | Fresh, neatly folded family laundry stacked in a basket on a bed | 1600×1200 (4:3) |
-| 8 | A family enjoying a weekend outdoors at the beach or park (stock is fine) | 1200×1200 (1:1) |
-| 9 | The row of washers and dryers inside the laundromat | 1200×1200 (1:1) |
-
-### Business (`/commercial/`)
-
-| # | Photo | Size |
-|---|-------|------|
-| 10 | Stacks of crisp white salon/spa towels, with a delivery bag ready to go | 1600×1200 (4:3) |
-| 11 | A café or restaurant table with a pressed white tablecloth and napkins | 1200×1200 (1:1) |
-
-### Industrial (`/industrial/`)
-
-| # | Photo | Size |
-|---|-------|------|
-| 12 | Rows of clean hi-vis shirts and navy work overalls on a rack | 1600×1200 (4:3) |
-| 13 | A large industrial washing machine being loaded with heavy workwear | 1200×1200 (1:1) |
-| 14 | A smiling worker in a clean hi-vis shirt at the start of a shift (stock is fine) | 1200×1200 (1:1) |
-
-### About (`/about-us/`)
-
-| # | Photo | Size |
-|---|-------|------|
-| 15 | Keith and the team smiling behind the front counter | 1600×1200 (4:3) |
-| 16 | Portrait of Keith Somerville in the shop | 1200×1600 (3:4) |
-| 17 | A customer walking in carrying a doona and a basket of washing | 1200×1200 (1:1) |
-
-**Tip:** shots 1, 5, 6, 9, 13, 15, 16 and 17 can all be captured in a single one-hour shoot at the shop.
+1. **Keith and the team at the counter**, for the About page. Landscape, at least 1600px wide.
+2. **The shopfront on Waples Road**, so people recognise it. Good for "Come and see us" on the home page.
+3. **Freshly folded washing or ironed shirts** in the shop, for the Household page.
+4. **The machines**, with the lights on and the floor clear, to replace the two older photos.

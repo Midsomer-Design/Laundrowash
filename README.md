@@ -9,7 +9,7 @@ It's a fast, mobile-first static site: plain HTML, CSS and a small amount of Jav
 | URL | Page |
 |-----|------|
 | `/` | Home |
-| `/domestic/` | Household laundry (wash & fold, ironing, doonas, mending, dry cleaning, self-service) |
+| `/domestic/` | Household laundry (wash & fold, ironing, doonas, mending, dry cleaning) |
 | `/commercial/` | Business laundry (salons, clinics, cafés, hospitality, schools, mechanics) |
 | `/industrial/` | Industrial workwear (mines, civil, diesel workshops) |
 | `/pricing/` | Price guide *(new)* |
@@ -48,39 +48,36 @@ The script then submits in the background and shows a thank-you message.
 
 ### Opening hours
 Hours appear in a few places. If they change, update all of them:
-- `assets/js/main.js` → the `HOURS` object (drives the live "Open now / Closed" badge and the "Today" highlight)
-- The hours tables (`<table class="hours">`) on Home, About and Contact
+- `assets/js/main.js` → the `HOURS` object (drives the "Open now until…" line and the bold row for today)
+- The hours tables (`<table class="hours">`) on Home and Contact
 - The footer hours (`<dl class="footer-hours">`) and the `openingHoursSpecification` in the JSON-LD `<script>` near the top of each page
 
 ### Photos
-See **[IMAGES.md](IMAGES.md)** for the full shot list, sizes and how to swap placeholders for real photos.
+The site uses three real photos from the previous Laundrowash website (`assets/img/photos/`). See **[IMAGES.md](IMAGES.md)** for the new shots that would help most.
 
 ### Phone, email, address
 Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, `info@laundrowash.com.au`, `31 Waples Road`.
 
 ## To confirm with Keith before launch
 
-- [ ] **Opening hours.** Taken from directory listings (the old site didn't list them): Mon & Wed–Fri 8–5, **Tue 8–12**, Sat 8–2, Sun closed.
-- [ ] **Prices.** Ironing baskets from $30; hand ironing from $3.50/item (min. 10); doonas $15 / $20 / $25 / $30 plus $5 for an underlay. Also any prices to add for wash & fold, self-service and dry cleaning.
+- [ ] **Opening hours.** Taken from the footer of the current website: Mon & Wed–Fri 8–5, Tue 8–12, Sat 8–12, Sundays and public holidays closed. Directory listings say Saturday closes at 2pm, so please confirm.
+- [ ] **Prices.** Ironing baskets from $30; hand ironing from $3.50/item (min. 10); doonas $15 / $20 / $25 / $30 plus $5 for an underlay. Also any prices to add for wash & fold and dry cleaning.
 - [ ] **Pickup & delivery.** The site says it's free for business/industrial customers, with home pickup by arrangement (conditions apply). Which suburbs are covered?
 - [ ] **"25+ years" / "family-owned".** Carried over from the old site's wording.
 - [ ] **KeiraPC mention** on the About page. Keep or remove?
-- [ ] **Reviews.** The four reviews from the old site are used. Link the "Read our Google reviews" button to the Google Business Profile.
-- [ ] **Facilities.** Covered garden area, cuppa while you wait, big machines for doonas.
+- [ ] **Reviews.** The four testimonials from the current site are used, lightly tidied. Add a link to the Google Business Profile if wanted.
+- [ ] **Owners.** The current website names Mira and Keith Somerville as owners. The new About page mentions only Keith. Should Mira be included?
+- [ ] **Photos.** The van and machines photos are several years old. Are they still accurate?
+- [ ] **Parking.** Left off the site because we could not confirm it.
 - [ ] **Terms & privacy.** Rewritten in plain English; check the 48-hour claims window and 90-day uncollected items period.
-- [ ] **Logo.** A new wordmark and washing-machine icon were created (`assets/img/logo-mark.svg`); swap in an existing logo if preferred.
+- [ ] **Logo.** Traced from a small JPG on the current site. Swap in the original artwork if Keith has it (`assets/img/logo.svg` and `logo-white.svg`).
 
 ## Design notes
 
-Built after reviewing high-performing laundry and dry-cleaning sites in Australia and overseas (The Laundry Lady, City Central Laundry, Hampr, Laundryheap, Oxwash, Mulberrys and the Awwwards-nominated Laundry Loft), plus current local-business conversion guidance. What we carried over:
+- **Real business first.** The logo is traced from the shop's own logo, the blue comes from it, and the photos are Laundrowash's own van and machines.
+- **Plain wording.** Short sentences, no label lines above headings, no slogans, no icon grids. If a line doesn't tell a customer something useful, leave it out.
+- **One typeface** (Figtree) and **one colour** (`#0a237a`) on white and pale blue.
+- **Prices sit next to services**, and only where there is a real price.
+- On phones, Call and Book a pickup stay at the bottom of the screen.
 
-- **Clear value proposition and two primary actions** above the fold (Book a pickup / Call).
-- **Sticky thumb-zone action bar on mobile** (Call · Directions · Book a pickup).
-- **Live "Open now" status** and today's hours highlighted.
-- **Audience split** (Home / Business / Industrial) so each visitor finds their path in one tap.
-- **"How it works" in three steps**, **transparent pricing** and **reviews placed near decisions**.
-- **FAQ**, service-area list, embedded map and **LocalBusiness + FAQ structured data** for local SEO.
-- Accessible: semantic landmarks, skip link, visible focus states, 44px+ tap targets, reduced-motion support.
-- Fast: self-hosted variable fonts, one CSS file, one small JS file, SVG icons, lazy-loaded map.
-
-Brand colours are refreshed from the original navy (`#28406d`) and yellow (`#e2c606`). Fonts are Bricolage Grotesque and Plus Jakarta Sans (OFL; see `assets/fonts/LICENSE.md`).
+Reference sites reviewed: Celsious (New York), Mulberrys (US), Rinse (US), BLANC (London), The Laundry Lady (Australia) and City Central Laundry (Wollongong).
