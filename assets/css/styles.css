@@ -112,7 +112,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .van .lead { max-width: 25em; margin-top: 14px; color: var(--ink); font-weight: 500; }
 .van__row { display: grid; justify-items: start; gap: 16px; margin-top: 24px; }
 .van__row .open-sign { margin: 0; }
-@media (max-width: 767px) { .van__row .btn { display: none; } } /* the bar at the bottom has the same button */
 @media (max-width: 359px) { .van .container { min-height: 530px; } }
 @media (min-width: 768px) { .van .container { min-height: calc(49vw + 366px); } }
 @media (min-width: 900px) {
