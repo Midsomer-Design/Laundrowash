@@ -396,7 +396,13 @@ li:nth-child(4n) .avatar { background: #2f5cb3; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #a9c0e4; font-size: .95rem; }
 .footer-bottom p { margin: 0; }
 .footer-bottom a + a { margin-left: 24px; }
-@media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr minmax(260px, 340px); gap: 48px; } }
+/* Phones and tablets: everything centred */
+@media (max-width: 899px) {
+  .footer-grid { justify-items: center; text-align: center; }
+  .footer-grid img { margin-inline: auto; }
+  .footer-grid img + p { margin-inline: auto; }
+  .footer-bottom { flex-direction: column; align-items: center; }
+}
 @media (min-width: 1000px) { .site-footer { padding-bottom: 36px; } }
 
 /* Computers: a short footer, with the contact details on two lines */
