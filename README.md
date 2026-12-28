@@ -66,7 +66,6 @@ Search and replace across all `.html` files: `(02) 4272 4433` / `+61242724433`, 
 - [ ] **"25+ years" / "family-owned".** Carried over from the old site's wording.
 - [ ] **KeiraPC mention** on the About page. Keep or remove?
 - [ ] **Reviews.** The four testimonials from the current site are used, lightly tidied. Add a link to the Google Business Profile if wanted.
-- [ ] **Owners.** The current website names Mira and Keith Somerville as owners. The new About page mentions only Keith. Should Mira be included?
 - [ ] **Photos.** The van and machines photos are several years old. Are they still accurate?
 - [ ] **Parking.** Left off the site because we could not confirm it.
 - [ ] **Terms & privacy.** Rewritten in plain English; check the 48-hour claims window and 90-day uncollected items period.
